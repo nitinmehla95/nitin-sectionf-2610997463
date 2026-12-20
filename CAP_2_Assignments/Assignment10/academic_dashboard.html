@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 20px;
+            background: #1a365d;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 400px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            margin-top: 5px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #1a365d;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #1a365d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2a4a7a;
+        }
+
+        #output {
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Academic Performance Dashboard</h1>
+
+    <div class="container">
+        <div class="card">
+            <h2>Student Details</h2>
+
+            <label for="sname">Student Name</label>
+            <input type="text" id="sname" placeholder="Enter name">
+
+            <label for="sid">Student ID</label>
+            <input type="number" id="sid" placeholder="Enter ID">
+
+            <label for="course">Course</label>
+            <select id="course">
+                <option>BCA</option>
+                <option>B.Tech</option>
+                <option>BBA</option>
+                <option>MCA</option>
+            </select>
+
+            <label>Gender</label>
+            <input type="radio" name="gender" value="Male" checked> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other
+
+            <label>Subjects</label>
+            <input type="checkbox" value="Maths" checked> Maths
+            <input type="checkbox" value="BCPS"> BCPS
+            <input type="checkbox" value="Web Tech"> Web Tech
+
+            <label for="m1">Marks Subject 1</label>
+            <input type="number" id="m1" min="0" max="100" placeholder="0-100">
+
+            <label for="m2">Marks Subject 2</label>
+            <input type="number" id="m2" min="0" max="100" placeholder="0-100">
+
+            <label for="m3">Marks Subject 3</label>
+            <input type="number" id="m3" min="0" max="100" placeholder="0-100">
+
+            <button type="button" onclick="calculate()">Calculate Performance</button>
+        </div>
+
+        <div class="card">
+            <h2>Result</h2>
+            <div id="output">Result will appear here.</div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let name = document.getElementById("sname").value.trim();
+            let id = document.getElementById("sid").value.trim();
+            let course = document.getElementById("course").value;
+            let marksText1 = document.getElementById("m1").value;
+            let marksText2 = document.getElementById("m2").value;
+            let marksText3 = document.getElementById("m3").value;
+            let marks1 = Number(marksText1);
+            let marks2 = Number(marksText2);
+            let marks3 = Number(marksText3);
+
+            if (name === "" || id === "" ||
+                marksText1 === "" || marksText2 === "" || marksText3 === "") {
+                document.getElementById("output").innerText =
+                    "Please enter the name, ID, and all three marks.";
+                return;
+            }
+
+            if (!Number.isFinite(marks1) || !Number.isFinite(marks2) ||
+                !Number.isFinite(marks3) ||
+                marks1 < 0 || marks1 > 100 ||
+                marks2 < 0 || marks2 > 100 ||
+                marks3 < 0 || marks3 > 100) {
+                document.getElementById("output").innerText =
+                    "Marks must be between 0 and 100.";
+                return;
+            }
+
+            let proceed = confirm("Do you want to calculate your academic performance?");
+            if (!proceed) {
+                return;
+            }
+
+            let total = marks1 + marks2 + marks3;
+            let average = total / 3;
+            let passed = marks1 >= 40 && marks2 >= 40 && marks3 >= 40;
+
+            let grade;
+            if (average >= 90) {
+                grade = "A+";
+            } else if (average >= 80) {
+                grade = "A";
+            } else if (average >= 70) {
+                grade = "B";
+            } else if (average >= 60) {
+                grade = "C";
+            } else if (average >= 40) {
+                grade = "D";
+            } else {
+                grade = "Fail";
+            }
+
+            let result = passed ? "Pass" : "Fail";
+            let eligibility = passed && average >= 40
+                ? "Eligible for Next Semester"
+                : "Not Eligible for Next Semester";
+
+            document.getElementById("output").innerText =
+                "Name: " + name + "\n" +
+                "Student ID: " + id + "\n" +
+                "Course: " + course + "\n" +
+                "Total Marks: " + total + " / 300\n" +
+                "Average Marks: " + average.toFixed(2) + "\n" +
+                "Grade: " + grade + "\n" +
+                "Result: " + result + "\n" +
+                "Eligibility: " + eligibility;
+        }
+    </script>
+</body>
+</html>

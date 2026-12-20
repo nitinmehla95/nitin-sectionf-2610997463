@@ -1,53 +1,48 @@
-/* Employee name */
 .employee-name {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     font-size: 30px;
     color: darkblue;
     font-weight: bold;
     text-transform: uppercase;
 }
 
-/* Employee designation */
 .designation {
     font-size: 20px;
     font-style: italic;
     letter-spacing: 2px;
 }
 
-/* Professional introduction */
 .introduction {
-    font-family: Georgia;
+    font-family: Georgia, serif;
     font-size: 16px;
     line-height: 1.8;
     text-align: justify;
 }
 
-/* Employee email address */
 a {
     text-decoration: underline;
 }
 
-/* Employee profile section */
 .employee-profile {
+    max-width: 700px;
     border: 2px solid black;
-    margin: 20px;
+    margin: 20px auto;
     padding: 25px;
 }
 
-/* Employee details section */
 .employee-details {
-    border: 1px dashed grey;
+    border: 1px dashed gray;
 }
 
-/* Department heading */
 .department {
     text-align: center;
     text-transform: capitalize;
     color: darkgreen;
 }
 
-/* Spacing between webpage elements */
-h1, p, h2 {
+h1,
+p,
+h2 {
     margin: 10px;
     padding: 5px;
 }

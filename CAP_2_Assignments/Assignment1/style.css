@@ -1,29 +1,29 @@
-/* Universal selector */
 * {
-    color: darkgrey;
+    color: darkgray;
 }
 
-/* Element selector */
 p {
     color: darkgreen;
 }
 
-/* Class selector */
 .event-info {
     background-color: lightyellow;
+    margin: 40px auto;
+    padding: 30px;
+    max-width: 600px;
+    border: 2px solid gray;
 }
 
-/* ID selector */
 #main-heading {
     background-color: lightblue;
 }
 
-/* Grouping selector */
-h1, p {
-    background-color: lightgrey;
+h1,
+p {
+    background-color: lightgray;
+    padding: 10px;
 }
 
-/* Span styling */
 .event-name {
     color: blue;
 }
